@@ -1,0 +1,51 @@
+{
+  "name": "pastel-diary",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "backend",
+    "frontend",
+    "shared"
+  ],
+  "engines": {
+    "node": "24.24.0",
+    "npm": "11.21.3"
+  },
+  "packageManager": "npm@11.21.3",
+  "scripts": {
+    "check:deps": "node scripts/check-deps.mjs",
+    "build": "vite build frontend",
+    "dev": "node scripts/dev.mjs",
+    "test:services": "vitest run --pool=threads backend/test/services.test.js backend/test/proxy.test.js",
+    "test:unit": "vitest run --pool=threads backend/test/config.test.js shared/test/errors.test.js",
+    "test:integration": "vitest run --pool=threads backend/test/http.test.js backend/test/services.test.js backend/test/proxy.test.js shared/test/parity.test.js",
+    "test:e2e": "vitest run --pool=threads frontend/test e2e",
+    "test": "vitest run --pool=threads backend/test frontend/test shared/test e2e",
+    "coverage": "npm test -- --coverage",
+    "lint": "eslint backend frontend shared scripts e2e",
+    "format:check": "prettier --check --end-of-line auto .github/workflows/ci.yml backend frontend shared scripts e2e package.json tsconfig.json eslint.config.js vitest.config.js",
+    "typecheck": "tsc --noEmit",
+    "check:security": "node scripts/security-checks.mjs",
+    "ci": "node scripts/ci.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "@types/express": "5.0.6",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@types/supertest": "7.2.1",
+    "@vitest/coverage-v8": "5.1.2",
+    "eslint": "10.17.0",
+    "globals": "17.15.1",
+    "prettier": "3.10.3",
+    "socket.io": "4.8.4",
+    "socket.io-client": "4.8.4",
+    "supertest": "7.3.2",
+    "typescript": "7.1.2",
+    "vite": "8.4.5",
+    "vitest": "5.1.2"
+  }
+}
