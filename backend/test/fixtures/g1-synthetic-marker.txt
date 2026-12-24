@@ -1,0 +1,2 @@
+# SEC-T-29 synthetic noncredential scanner fixture. No service or account uses this value.
+api_key = "7ad93aa3b2f675cf44b7e17ae2b6fc4aea4884868add4fc9"
