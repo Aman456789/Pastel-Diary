@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "target": "ES2024",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "types": ["node", "vite/client"],
+    "strict": false,
+    "skipLibCheck": true
+  },
+  "include": [
+    "backend/src",
+    "frontend/src",
+    "shared/*.js",
+    "shared/schemas",
+    "frontend/vite.config.js"
+  ]
+}
